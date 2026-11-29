@@ -1,0 +1,11 @@
+{
+  "browser": { "browserName": "chromium", "isolated": true },
+  "network": {
+    "allowedOrigins": [
+      "http://localhost:<DEV_PORT>",
+      "http://127.0.0.1:<DEV_PORT>",
+      "https://<DEV_HOST>"
+    ]
+  },
+  "outputMode": "file"
+}

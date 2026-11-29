@@ -48,6 +48,17 @@ analyst, designer, db-architect, backend, mobile, frontend (опц. веб/ад�
 - **reviewer** — независимый ревьюер, вызывается на застрявший баг или по запросу; кода не пишет.
 
 ## Модели (по умолчанию)
-analyst/qa/security/db-architect/reviewer — opus (reviewer — fable, если доступна);
-backend/frontend/mobile — через Cursor (`tools/cursor-run.sh`, grok/composer/sonnet) или sonnet локально;
+analyst/qa/security/db-architect/reviewer — opus (reviewer — самая сильная доступная модель);
+backend/frontend/mobile — субагенты sonnet (подписки Cursor нет; `tools/cursor-run.sh` не используется, пока её нет);
 designer/devops/innovator — sonnet. Супер-агент — opus.
+
+## Приоритет правил
+Правила проекта (`.claude/rules/*.md` в проекте) главнее этого файла при конфликте.
+
+## Git
+- Только feature-ветки (`feat/…`, `fix/…`); прямых коммитов в main/master нет.
+- Conventional Commits (`feat:`, `fix:`, `chore:`, `refactor:`).
+- Файлы среды (`.claude/`, `work/`, `tools/`, `install.sh`, этот файл) в репозиторий проекта не коммитятся.
+- push и merge — только по слову хозяина; в main/master — с `RELEASE_APPROVED=1` в команде (хук проверит).
+- Один push = один деплой: после push деплой-API не дёргать, результат проверять живым запросом.
+- В отчётах указывай хэши коммитов.

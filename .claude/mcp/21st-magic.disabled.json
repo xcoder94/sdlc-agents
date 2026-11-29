@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "magic": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "-c",
+        "TWENTY_FIRST_API_KEY=\"$(cat \"$HOME/.config/21st/key\")\" exec npx -y @21st-dev/magic@0.2.3"
+      ],
+      "env": {
+        "DO_NOT_TRACK": "1",
+        "NO_UPDATE_NOTIFIER": "1"
+      }
+    }
+  }
+}
